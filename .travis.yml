@@ -1,2 +1,8 @@
 language: node_js
 node_js: node
+dist: jammy
+script:
+  - node -e "require('./bower.json')"
+  - node -e "require('./package.json')"
+  - ./node_modules/.bin/mocha -R spec
+  - 'echo "Skipped tests (upstream test.skip in the source, not run on any platform):"; grep -rn "test\.skip(" test/'
